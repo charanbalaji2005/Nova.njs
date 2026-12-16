@@ -1,0 +1,30 @@
+name: Verify macOS x64 npm archive
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful SDK pack job run ID
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          architecture: x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-sdk
+          path: npm-sdk
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: HOMEBREW_NO_AUTO_UPDATE=1 brew install llvm lld
+      - working-directory: npm-sdk
+        run: |
+          node -e "require('node:assert').equal(process.arch, 'x64')"
+          npm test -- novanjs-sdk-0.2.1.tgz
