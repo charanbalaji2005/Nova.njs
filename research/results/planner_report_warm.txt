@@ -1,0 +1,228 @@
+
+== NovaJS acceleration report ==
+hardware: cpu: Intel(R) Xeon(R) Processor @ 2.30GHz | 2 logical cores | simd: AVX2+FMA, AVX-512F (detected, not used) | gpu: no NVIDIA driver found
+calibration: elementwise: cpu 3.32 ns/elem, simd 3.10 ns/elem, parallel 2.09 ns/elem (+14.4 µs dispatch); matmul: cpu 11.62 GFLOP/s, simd 37.82 GFLOP/s, parallel 78.12 GFLOP/s; transcendental 3.6 ns/elem; sum: cpu 0.52, simd 0.21, parallel 0.15 ns/elem (cached)
+#   op          operands                      mode      backend     calls    avg time  estimates (cpu / simd / parallel / cuda / gpux) and reason
+1   matmul      [8, 8]@[8, 8]                 cpu       cpu             5       1.8µs  -; requested: cpu
+2   matmul      [8, 8]@[8, 8]                 simd      simd            5       452ns  -; requested: simd (AVX2+FMA)
+3   matmul      [8, 8]@[8, 8]                 parallel  parallel        5       468ns  -; requested: parallel (2 threads)
+4   matmul      [8, 8]@[8, 8]                 auto      parallel        5       134ns  1.8µs / 553ns / 297ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+5   matmul      [16, 16]@[16, 16]             cpu       cpu             5       1.1µs  -; requested: cpu
+6   matmul      [16, 16]@[16, 16]             simd      simd            5       254ns  -; requested: simd (AVX2+FMA)
+7   matmul      [16, 16]@[16, 16]             parallel  parallel        5       330ns  -; requested: parallel (2 threads)
+8   matmul      [16, 16]@[16, 16]             auto      simd            5       238ns  1.1µs / 290ns / 2.0µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+9   matmul      [32, 32]@[32, 32]             cpu       cpu             5       6.8µs  -; requested: cpu
+10  matmul      [32, 32]@[32, 32]             simd      simd            5       1.5µs  -; requested: simd (AVX2+FMA)
+11  matmul      [32, 32]@[32, 32]             parallel  parallel        5      21.1µs  -; requested: parallel (2 threads)
+12  matmul      [32, 32]@[32, 32]             auto      simd            5       1.7µs  6.6µs / 1.5µs / 18.6µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+13  matmul      [64, 64]@[64, 64]             cpu       cpu             5      43.2µs  -; requested: cpu
+14  matmul      [64, 64]@[64, 64]             simd      simd            5      17.9µs  -; requested: simd (AVX2+FMA)
+15  matmul      [64, 64]@[64, 64]             parallel  parallel        5      35.6µs  -; requested: parallel (2 threads)
+16  matmul      [64, 64]@[64, 64]             auto      simd            5      14.0µs  43.1µs / 21.2µs / 33.0µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+17  matmul      [96, 96]@[96, 96]             cpu       cpu             5     178.2µs  -; requested: cpu
+18  matmul      [96, 96]@[96, 96]             simd      simd            5      48.7µs  -; requested: simd (AVX2+FMA)
+19  matmul      [96, 96]@[96, 96]             parallel  parallel        5      65.7µs  -; requested: parallel (2 threads)
+20  matmul      [96, 96]@[96, 96]             auto      simd            5      44.7µs  179.6µs / 48.1µs / 58.8µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+21  matmul      [128, 128]@[128, 128]         cpu       cpu             5     472.0µs  -; requested: cpu
+22  matmul      [128, 128]@[128, 128]         simd      simd            5     118.4µs  -; requested: simd (AVX2+FMA)
+23  matmul      [128, 128]@[128, 128]         parallel  parallel        5     163.5µs  -; requested: parallel (2 threads)
+24  matmul      [128, 128]@[128, 128]         auto      simd            5     124.7µs  470.1µs / 114.0µs / 162.5µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+25  matmul      [192, 192]@[192, 192]         cpu       cpu             5       1.5ms  -; requested: cpu
+26  matmul      [192, 192]@[192, 192]         simd      simd            5     449.1µs  -; requested: simd (AVX2+FMA)
+27  matmul      [192, 192]@[192, 192]         parallel  parallel        5     360.2µs  -; requested: parallel (2 threads)
+28  matmul      [192, 192]@[192, 192]         auto      parallel        5     403.0µs  1.5ms / 425.8µs / 328.1µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+29  matmul      [256, 256]@[256, 256]         cpu       cpu             5       3.4ms  -; requested: cpu
+30  matmul      [256, 256]@[256, 256]         simd      simd            5       1.1ms  -; requested: simd (AVX2+FMA)
+31  matmul      [256, 256]@[256, 256]         parallel  parallel        5     859.9µs  -; requested: parallel (2 threads)
+32  matmul      [256, 256]@[256, 256]         auto      parallel        5     485.0µs  3.3ms / 1.0ms / 817.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+33  matmul      [384, 384]@[384, 384]         cpu       cpu             5      12.0ms  -; requested: cpu
+34  matmul      [384, 384]@[384, 384]         simd      simd            5       3.3ms  -; requested: simd (AVX2+FMA)
+35  matmul      [384, 384]@[384, 384]         parallel  parallel        5       2.4ms  -; requested: parallel (2 threads)
+36  matmul      [384, 384]@[384, 384]         auto      parallel        5       3.1ms  12.0ms / 3.2ms / 2.0ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+37  matmul      [512, 512]@[512, 512]         cpu       cpu             5      34.5ms  -; requested: cpu
+38  matmul      [512, 512]@[512, 512]         simd      simd            5       7.0ms  -; requested: simd (AVX2+FMA)
+39  matmul      [512, 512]@[512, 512]         parallel  parallel        5       4.4ms  -; requested: parallel (2 threads)
+40  matmul      [512, 512]@[512, 512]         auto      parallel        5       4.2ms  33.7ms / 6.9ms / 4.4ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+41  matmul      [768, 768]@[768, 768]         cpu       cpu             5     175.6ms  -; requested: cpu
+42  matmul      [768, 768]@[768, 768]         simd      simd            5      30.7ms  -; requested: simd (AVX2+FMA)
+43  matmul      [768, 768]@[768, 768]         parallel  parallel        5      17.4ms  -; requested: parallel (2 threads)
+44  matmul      [768, 768]@[768, 768]         auto      parallel        5      15.8ms  176.9ms / 29.4ms / 17.2ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+45  add         [1000]                        cpu       cpu             5       475ns  -; requested: cpu
+46  sum         [1000]                        cpu       cpu             5       585ns  -; requested: cpu
+47  add         [1000]                        simd      simd            5       356ns  -; requested: simd (AVX2+FMA)
+48  sum         [1000]                        simd      simd            5       308ns  -; requested: simd (AVX2+FMA)
+49  add         [1000]                        parallel  parallel        5       294ns  -; requested: parallel (2 threads)
+50  sum         [1000]                        parallel  parallel        5       310ns  -; requested: parallel (2 threads)
+51  add         [1000]                        auto      parallel        5       236ns  355ns / 268ns / 221ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+52  sum         [1000]                        auto      simd            5       125ns  567ns / 183ns / 244ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+53  add         [10000]                       cpu       cpu             5       2.3µs  -; requested: cpu
+54  sum         [10000]                       cpu       cpu             5       5.2µs  -; requested: cpu
+55  add         [10000]                       simd      simd            5       2.4µs  -; requested: simd (AVX2+FMA)
+56  sum         [10000]                       simd      simd            5       983ns  -; requested: simd (AVX2+FMA)
+57  add         [10000]                       parallel  parallel        5       2.4µs  -; requested: parallel (2 threads)
+58  sum         [10000]                       parallel  parallel        5       1.1µs  -; requested: parallel (2 threads)
+59  add         [10000]                       auto      cpu             5       2.2µs  2.2µs / 2.4µs / 2.5µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+60  sum         [10000]                       auto      simd            5       958ns  5.2µs / 898ns / 987ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+61  add         [100000]                      cpu       cpu             5      96.9µs  -; requested: cpu
+62  sum         [100000]                      cpu       cpu             5      52.8µs  -; requested: cpu
+63  add         [100000]                      simd      simd            5      91.7µs  -; requested: simd (AVX2+FMA)
+64  sum         [100000]                      simd      simd            5      10.5µs  -; requested: simd (AVX2+FMA)
+65  add         [100000]                      parallel  parallel        5      97.7µs  -; requested: parallel (2 threads)
+66  sum         [100000]                      parallel  parallel        5      29.6µs  -; requested: parallel (2 threads)
+67  add         [100000]                      auto      simd            1     105.2µs  91.5µs / 91.3µs / 111.7µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+68  add         [100000]                      auto      cpu             4      89.9µs  91.5µs / 95.5µs / 111.7µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+69  sum         [100000]                      auto      simd            5      10.2µs  54.2µs / 9.5µs / 36.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+70  add         [1000000]                     cpu       cpu             5       2.1ms  -; requested: cpu
+71  sum         [1000000]                     cpu       cpu             5     757.1µs  -; requested: cpu
+72  add         [1000000]                     simd      simd            5       2.3ms  -; requested: simd (AVX2+FMA)
+73  sum         [1000000]                     simd      simd            5     484.9µs  -; requested: simd (AVX2+FMA)
+74  add         [1000000]                     parallel  parallel        5     935.7µs  -; requested: parallel (2 threads)
+75  sum         [1000000]                     parallel  parallel        5     533.0µs  -; requested: parallel (2 threads)
+76  add         [1000000]                     auto      parallel        5       1.3ms  2.4ms / 2.0ms / 864.6µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+77  sum         [1000000]                     auto      simd            5     424.5µs  687.1µs / 438.0µs / 464.7µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+78  add         [4000000]                     cpu       cpu             5      14.4ms  -; requested: cpu
+79  sum         [4000000]                     cpu       cpu             5       3.5ms  -; requested: cpu
+80  add         [4000000]                     simd      simd            5      10.4ms  -; requested: simd (AVX2+FMA)
+81  sum         [4000000]                     simd      simd            5       1.9ms  -; requested: simd (AVX2+FMA)
+82  add         [4000000]                     parallel  parallel        5       4.2ms  -; requested: parallel (2 threads)
+83  sum         [4000000]                     parallel  parallel        5       1.2ms  -; requested: parallel (2 threads)
+84  add         [4000000]                     auto      parallel        5       5.5ms  14.4ms / 9.3ms / 4.4ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+85  sum         [4000000]                     auto      parallel        5       1.5ms  3.5ms / 1.8ms / 1.1ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+86  tensor.map  1000 elements, sampled 4.3 n… cpu       cpu             1       1.7µs  -; requested: cpu
+87  tensor.map  1000 elements, sampled 2.2 n… cpu       cpu             1       1.4µs  -; requested: cpu
+88  tensor.map  1000 elements, sampled 2.1 n… cpu       cpu             3       1.4µs  -; requested: cpu
+89  tensor.map  100 elements, sampled 844.7 … cpu       cpu             1       312ns  -; requested: cpu
+90  tensor.map  100 elements, sampled 739.9 … cpu       cpu             1        26ns  -; requested: cpu
+91  tensor.map  100 elements, sampled 740.6 … cpu       cpu             1        27ns  -; requested: cpu
+92  tensor.map  100 elements, sampled 780.3 … cpu       cpu             1        26ns  -; requested: cpu
+93  tensor.map  100 elements, sampled 740.0 … cpu       cpu             1        26ns  -; requested: cpu
+94  tensor.map  1000 elements, sampled 2.2 n… simd      simd            2       1.4µs  -; requested: simd (AVX2+FMA)
+95  tensor.map  1000 elements, sampled 2.1 n… simd      simd            3       1.4µs  -; requested: simd (AVX2+FMA)
+96  tensor.map  100 elements, sampled 1176.9… simd      simd            1       100ns  -; requested: simd (AVX2+FMA)
+97  tensor.map  100 elements, sampled 740.6 … simd      simd            1        44ns  -; requested: simd (AVX2+FMA)
+98  tensor.map  100 elements, sampled 740.9 … simd      simd            1        37ns  -; requested: simd (AVX2+FMA)
+99  tensor.map  100 elements, sampled 740.3 … simd      simd            1        26ns  -; requested: simd (AVX2+FMA)
+100 tensor.map  100 elements, sampled 739.6 … simd      simd            1        26ns  -; requested: simd (AVX2+FMA)
+101 tensor.map  1000 elements, sampled 2.3 n… parallel  parallel        2       1.5µs  -; requested: parallel (2 threads)
+102 tensor.map  1000 elements, sampled 2.2 n… parallel  parallel        2       1.4µs  -; requested: parallel (2 threads)
+103 tensor.map  1000 elements, sampled 2.1 n… parallel  parallel        1       1.4µs  -; requested: parallel (2 threads)
+104 tensor.map  100 elements, sampled 741.1 … parallel  parallel        1        26ns  -; requested: parallel (2 threads)
+105 tensor.map  100 elements, sampled 739.6 … parallel  parallel        1        26ns  -; requested: parallel (2 threads)
+106 tensor.map  100 elements, sampled 741.0 … parallel  parallel        1        26ns  -; requested: parallel (2 threads)
+107 tensor.map  100 elements, sampled 739.4 … parallel  parallel        1        33ns  -; requested: parallel (2 threads)
+108 tensor.map  100 elements, sampled 740.0 … parallel  parallel        1        26ns  -; requested: parallel (2 threads)
+109 tensor.map  1000 elements, sampled 2.2 n… auto      parallel        1       1.4µs  87.4µs / 87.1µs / 87.1µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+110 tensor.map  1000 elements, sampled 2.3 n… auto      parallel        1       1.4µs  87.4µs / 87.1µs / 61.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+111 tensor.map  1000 elements, sampled 2.1 n… auto      parallel        3       1.4µs  87.4µs / 87.1µs / 43.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+112 tensor.map  100 elements, sampled 741.3 … auto      cpu             1        44ns  0ns / 0ns / 0ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+113 tensor.map  100 elements, sampled 739.5 … auto      cpu             1        26ns  0ns / 0ns / 0ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+114 tensor.map  100 elements, sampled 851.4 … auto      cpu             1        75ns  0ns / 0ns / 0ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+115 tensor.map  100 elements, sampled 739.8 … auto      cpu             1        49ns  0ns / 0ns / 0ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+116 tensor.map  100 elements, sampled 739.7 … auto      cpu             1        26ns  0ns / 0ns / 0ns / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+117 tensor.map  10000 elements, sampled 2.4 … cpu       cpu             1      17.6µs  -; requested: cpu
+118 tensor.map  10000 elements, sampled 2.1 … cpu       cpu             3      17.6µs  -; requested: cpu
+119 tensor.map  10000 elements, sampled 2.2 … cpu       cpu             1      17.6µs  -; requested: cpu
+120 tensor.map  1000 elements, sampled 740.2… cpu       cpu             1     565.8µs  -; requested: cpu
+121 tensor.map  1000 elements, sampled 740.0… cpu       cpu             2     564.1µs  -; requested: cpu
+122 tensor.map  1000 elements, sampled 781.8… cpu       cpu             1     549.8µs  -; requested: cpu
+123 tensor.map  1000 elements, sampled 740.3… cpu       cpu             1     563.1µs  -; requested: cpu
+124 tensor.map  10000 elements, sampled 2.4 … simd      simd            1      17.6µs  -; requested: simd (AVX2+FMA)
+125 tensor.map  10000 elements, sampled 2.2 … simd      simd            1      17.6µs  -; requested: simd (AVX2+FMA)
+126 tensor.map  10000 elements, sampled 2.1 … simd      simd            3      17.6µs  -; requested: simd (AVX2+FMA)
+127 tensor.map  1000 elements, sampled 739.5… simd      simd            1     620.5µs  -; requested: simd (AVX2+FMA)
+128 tensor.map  1000 elements, sampled 739.4… simd      simd            1     551.0µs  -; requested: simd (AVX2+FMA)
+129 tensor.map  1000 elements, sampled 787.1… simd      simd            1     551.2µs  -; requested: simd (AVX2+FMA)
+130 tensor.map  1000 elements, sampled 754.7… simd      simd            1     596.8µs  -; requested: simd (AVX2+FMA)
+131 tensor.map  1000 elements, sampled 740.0… simd      simd            1     565.9µs  -; requested: simd (AVX2+FMA)
+132 tensor.map  10000 elements, sampled 2.4 … parallel  parallel        2      59.0µs  -; requested: parallel (2 threads)
+133 tensor.map  10000 elements, sampled 3.1 … parallel  parallel        1      34.0µs  -; requested: parallel (2 threads)
+134 tensor.map  10000 elements, sampled 2.6 … parallel  parallel        2      38.5µs  -; requested: parallel (2 threads)
+135 tensor.map  1000 elements, sampled 739.8… parallel  parallel        1     565.5µs  -; requested: parallel (2 threads)
+136 tensor.map  1000 elements, sampled 739.5… parallel  parallel        1     562.6µs  -; requested: parallel (2 threads)
+137 tensor.map  1000 elements, sampled 739.4… parallel  parallel        1     550.7µs  -; requested: parallel (2 threads)
+138 tensor.map  1000 elements, sampled 810.9… parallel  parallel        1     579.8µs  -; requested: parallel (2 threads)
+139 tensor.map  1000 elements, sampled 739.1… parallel  parallel        1       1.0ms  -; requested: parallel (2 threads)
+140 tensor.map  10000 elements, sampled 2.6 … auto      parallel        1      40.2µs  1.0ms / 1.0ms / 846.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+141 tensor.map  10000 elements, sampled 2.4 … auto      parallel        1      34.0µs  1.0ms / 1.0ms / 604.5µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+142 tensor.map  10000 elements, sampled 2.3 … auto      parallel        3      35.1µs  1.0ms / 1.0ms / 433.4µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+143 tensor.map  1000 elements, sampled 740.2… auto      cpu             1     550.8µs  483.1µs / 492.1µs / 609.3µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+144 tensor.map  1000 elements, sampled 798.6… auto      simd            1     550.6µs  503.4µs / 492.1µs / 609.3µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+145 tensor.map  1000 elements, sampled 739.4… auto      cpu             1     589.2µs  503.4µs / 509.7µs / 609.3µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+146 tensor.map  1000 elements, sampled 739.7… auto      simd            1     563.1µs  529.1µs / 509.7µs / 609.3µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+147 tensor.map  1000 elements, sampled 739.5… auto      simd            1     550.7µs  529.1µs / 525.7µs / 609.3µs / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+148 tensor.map  100000 elements, sampled 7.7… cpu       cpu             1     326.3µs  -; requested: cpu
+149 tensor.map  100000 elements, sampled 6.6… cpu       cpu             1     354.3µs  -; requested: cpu
+150 tensor.map  100000 elements, sampled 4.4… cpu       cpu             1     330.2µs  -; requested: cpu
+151 tensor.map  100000 elements, sampled 5.5… cpu       cpu             1     328.5µs  -; requested: cpu
+152 tensor.map  100000 elements, sampled 4.9… cpu       cpu             1     330.8µs  -; requested: cpu
+153 tensor.map  10000 elements, sampled 767.… cpu       cpu             1       7.4ms  -; requested: cpu
+154 tensor.map  10000 elements, sampled 739.… cpu       cpu             1       7.3ms  -; requested: cpu
+155 tensor.map  10000 elements, sampled 740.… cpu       cpu             1       7.7ms  -; requested: cpu
+156 tensor.map  10000 elements, sampled 776.… cpu       cpu             1       7.4ms  -; requested: cpu
+157 tensor.map  10000 elements, sampled 740.… cpu       cpu             1       7.4ms  -; requested: cpu
+158 tensor.map  100000 elements, sampled 5.5… simd      simd            1     320.8µs  -; requested: simd (AVX2+FMA)
+159 tensor.map  100000 elements, sampled 4.8… simd      simd            1     408.5µs  -; requested: simd (AVX2+FMA)
+160 tensor.map  100000 elements, sampled 4.4… simd      simd            1     342.6µs  -; requested: simd (AVX2+FMA)
+161 tensor.map  100000 elements, sampled 5.1… simd      simd            1     375.4µs  -; requested: simd (AVX2+FMA)
+162 tensor.map  100000 elements, sampled 4.1… simd      simd            1     305.0µs  -; requested: simd (AVX2+FMA)
+163 tensor.map  10000 elements, sampled 756.… simd      simd            1       7.9ms  -; requested: simd (AVX2+FMA)
+164 tensor.map  10000 elements, sampled 740.… simd      simd            1       7.4ms  -; requested: simd (AVX2+FMA)
+165 tensor.map  10000 elements, sampled 739.… simd      simd            2       7.4ms  -; requested: simd (AVX2+FMA)
+166 tensor.map  10000 elements, sampled 822.… simd      simd            1       7.4ms  -; requested: simd (AVX2+FMA)
+167 tensor.map  100000 elements, sampled 4.5… parallel  parallel        1     281.5µs  -; requested: parallel (2 threads)
+168 tensor.map  100000 elements, sampled 3.8… parallel  parallel        1     167.1µs  -; requested: parallel (2 threads)
+169 tensor.map  100000 elements, sampled 3.5… parallel  parallel        1     152.7µs  -; requested: parallel (2 threads)
+170 tensor.map  100000 elements, sampled 2.4… parallel  parallel        1     136.3µs  -; requested: parallel (2 threads)
+171 tensor.map  100000 elements, sampled 5.4… parallel  parallel        1     162.0µs  -; requested: parallel (2 threads)
+172 tensor.map  10000 elements, sampled 753.… parallel  parallel        1       4.0ms  -; requested: parallel (2 threads)
+173 tensor.map  10000 elements, sampled 782.… parallel  parallel        1       3.9ms  -; requested: parallel (2 threads)
+174 tensor.map  10000 elements, sampled 743.… parallel  parallel        1       3.8ms  -; requested: parallel (2 threads)
+175 tensor.map  10000 elements, sampled 741.… parallel  parallel        1       3.7ms  -; requested: parallel (2 threads)
+176 tensor.map  10000 elements, sampled 787.… parallel  parallel        1       3.7ms  -; requested: parallel (2 threads)
+177 tensor.map  100000 elements, sampled 4.0… auto      parallel        1     229.9µs  11.2ms / 11.0ms / 6.6ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+178 tensor.map  100000 elements, sampled 3.9… auto      parallel        1     169.9µs  11.2ms / 11.0ms / 4.7ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+179 tensor.map  100000 elements, sampled 3.3… auto      parallel        1     190.8µs  11.2ms / 11.0ms / 3.4ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+180 tensor.map  100000 elements, sampled 3.1… auto      parallel        1     144.1µs  11.2ms / 11.0ms / 2.4ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+181 tensor.map  100000 elements, sampled 3.0… auto      parallel        1     146.1µs  11.2ms / 11.0ms / 1.7ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+182 tensor.map  10000 elements, sampled 785.… auto      parallel        1       3.9ms  6.4ms / 6.3ms / 3.2ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+183 tensor.map  10000 elements, sampled 740.… auto      parallel        1       3.8ms  6.4ms / 6.3ms / 3.4ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+184 tensor.map  10000 elements, sampled 742.… auto      parallel        1       3.8ms  6.4ms / 6.3ms / 3.5ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+185 tensor.map  10000 elements, sampled 810.… auto      parallel        1       3.8ms  6.4ms / 6.3ms / 3.6ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+186 tensor.map  10000 elements, sampled 787.… auto      parallel        1       3.9ms  6.4ms / 6.3ms / 3.7ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+187 tensor.map  1000000 elements, sampled 9.… cpu       cpu             1       4.0ms  -; requested: cpu
+188 tensor.map  1000000 elements, sampled 7.… cpu       cpu             1       3.7ms  -; requested: cpu
+189 tensor.map  1000000 elements, sampled 6.… cpu       cpu             1       2.6ms  -; requested: cpu
+190 tensor.map  1000000 elements, sampled 7.… cpu       cpu             1       3.0ms  -; requested: cpu
+191 tensor.map  1000000 elements, sampled 9.… cpu       cpu             1       3.0ms  -; requested: cpu
+192 tensor.map  100000 elements, sampled 773… cpu       cpu             1      77.8ms  -; requested: cpu
+193 tensor.map  100000 elements, sampled 743… cpu       cpu             1      75.8ms  -; requested: cpu
+194 tensor.map  100000 elements, sampled 867… cpu       cpu             1      76.1ms  -; requested: cpu
+195 tensor.map  100000 elements, sampled 741… cpu       cpu             1      76.9ms  -; requested: cpu
+196 tensor.map  100000 elements, sampled 744… cpu       cpu             1      75.5ms  -; requested: cpu
+197 tensor.map  1000000 elements, sampled 7.… simd      simd            1       3.1ms  -; requested: simd (AVX2+FMA)
+198 tensor.map  1000000 elements, sampled 17… simd      simd            1       3.3ms  -; requested: simd (AVX2+FMA)
+199 tensor.map  1000000 elements, sampled 6.… simd      simd            1       3.4ms  -; requested: simd (AVX2+FMA)
+200 tensor.map  1000000 elements, sampled 5.… simd      simd            1       3.1ms  -; requested: simd (AVX2+FMA)
+201 tensor.map  1000000 elements, sampled 7.… simd      simd            1       2.8ms  -; requested: simd (AVX2+FMA)
+202 tensor.map  100000 elements, sampled 762… simd      simd            1      76.1ms  -; requested: simd (AVX2+FMA)
+203 tensor.map  100000 elements, sampled 742… simd      simd            1      75.7ms  -; requested: simd (AVX2+FMA)
+204 tensor.map  100000 elements, sampled 741… simd      simd            1      75.1ms  -; requested: simd (AVX2+FMA)
+205 tensor.map  100000 elements, sampled 789… simd      simd            1      75.5ms  -; requested: simd (AVX2+FMA)
+206 tensor.map  100000 elements, sampled 740… simd      simd            1      76.2ms  -; requested: simd (AVX2+FMA)
+207 tensor.map  1000000 elements, sampled 5.… parallel  parallel        1       2.0ms  -; requested: parallel (2 threads)
+208 tensor.map  1000000 elements, sampled 6.… parallel  parallel        2       2.6ms  -; requested: parallel (2 threads)
+209 tensor.map  1000000 elements, sampled 5.… parallel  parallel        1       2.1ms  -; requested: parallel (2 threads)
+210 tensor.map  1000000 elements, sampled 5.… parallel  parallel        1       1.7ms  -; requested: parallel (2 threads)
+211 tensor.map  100000 elements, sampled 757… parallel  parallel        1      39.0ms  -; requested: parallel (2 threads)
+212 tensor.map  100000 elements, sampled 744… parallel  parallel        2      39.7ms  -; requested: parallel (2 threads)
+213 tensor.map  100000 elements, sampled 764… parallel  parallel        1      40.0ms  -; requested: parallel (2 threads)
+214 tensor.map  100000 elements, sampled 803… parallel  parallel        1      39.1ms  -; requested: parallel (2 threads)
+215 tensor.map  1000000 elements, sampled 6.… auto      parallel        1       1.8ms  3.2ms / 3.1ms / 2.2ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+216 tensor.map  1000000 elements, sampled 5.… auto      parallel        1       1.8ms  3.2ms / 3.1ms / 2.1ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+217 tensor.map  1000000 elements, sampled 4.… auto      parallel        2       1.5ms  3.2ms / 3.1ms / 2.0ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+218 tensor.map  1000000 elements, sampled 6.… auto      parallel        1       1.5ms  3.2ms / 3.1ms / 1.8ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+219 tensor.map  100000 elements, sampled 760… auto      parallel        1      39.5ms  65.3ms / 64.9ms / 33.1ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+220 tensor.map  100000 elements, sampled 746… auto      parallel        1      38.7ms  65.3ms / 64.9ms / 35.0ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+221 tensor.map  100000 elements, sampled 744… auto      parallel        1      38.1ms  65.3ms / 64.9ms / 36.1ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+222 tensor.map  100000 elements, sampled 743… auto      parallel        1      38.4ms  65.3ms / 64.9ms / 36.7ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)
+223 tensor.map  100000 elements, sampled 742… auto      parallel        1      38.6ms  65.3ms / 64.9ms / 37.2ms / n/a(unavailable) / n/a(unavailable); auto: lowest estimated time (history)

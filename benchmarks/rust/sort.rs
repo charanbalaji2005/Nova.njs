@@ -1,0 +1,1 @@
+fn main(){ let n=2_000_000usize; let mut a=Vec::with_capacity(n); let mut x:i64=12345; for _ in 0..n { x=(x*1103515245+12345)%2147483648; a.push(x); } a.sort_unstable(); println!("{}", a[0]+a[n/2]+a[n-1]); }

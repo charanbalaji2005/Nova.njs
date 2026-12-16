@@ -1,0 +1,12 @@
+working
+second deferred registered, runs first
+first deferred registered, runs last early
+1
+working
+loop defer 1
+loop defer 0
+second deferred registered, runs first
+first deferred registered, runs last full
+2
+deferred sees evaluated arg 1
+2

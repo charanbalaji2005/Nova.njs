@@ -1,0 +1,10 @@
+benchmark,o3_ms,pgo_ms
+fib,11.35,11.59
+hashmap,37.39,38.75
+json,147.81,145.10
+matmul_naive,14.69,14.68
+sieve,161.52,165.86
+sort,53.12,53.80
+strings,82.75,84.63
+sum_loop,78.07,81.74
+channels,398.94,402.33

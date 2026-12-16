@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/nova-syntax", "crates/nova-sema", "crates/nova-llvm", "crates/nova-runtime", "crates/nova-cli"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+repository = "https://example.invalid/novajs"
+
+[profile.release]
+opt-level = 3
+debug = false

@@ -1,0 +1,9 @@
+{"id":1,"name":"pen \"blue\"","price":2.5,"tags":["a","b"],"note":null}
+[1,2,3] "x\ny" {"ok":true,"n":3}
+{"b":2,"a":1} 0.1 3
+nil true
+["line1", "line2"] nil
+true true
+true hello
+true true
+true

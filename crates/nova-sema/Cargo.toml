@@ -1,0 +1,8 @@
+[package]
+name = "nova-sema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+nova-syntax = { path = "../nova-syntax" }

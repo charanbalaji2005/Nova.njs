@@ -1,0 +1,20 @@
+[package]
+name = "nova-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "NovaJS native runtime (linked into every compiled program)"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[features]
+# CUDA backend: the driver, cuBLAS and NVRTC are loaded with dlopen at run
+# time, so building needs no CUDA toolkit and no GPU.
+default = ["cuda"]
+cuda = []
+
+[dependencies]
+rayon = "1"
+tiny_http = "0.12"
+libc = "0.2"

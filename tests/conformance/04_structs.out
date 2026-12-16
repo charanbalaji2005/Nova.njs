@@ -1,0 +1,9 @@
+Point{x: 3, y: 4} 5
+6 8
+Hello Charan true [] Point{x: 0, y: 0}
+User{id: 7, name: "Charan", active: true, tags: ["admin"], home: Point{x: 1.5, y: 0}}
+1 a true
+2 bee false
+6 100
+42 hi Box<int>{value: 42}
+point 2 {kind: "point", x: 1, y: 2.5}

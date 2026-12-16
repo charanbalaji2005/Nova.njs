@@ -1,0 +1,137 @@
+{
+  "name": "novajs",
+  "displayName": "NovaJS",
+  "description": "NovaJS language support: highlighting, diagnostics, formatting (nova lsp) and debugging (nova dap)",
+  "version": "0.2.0",
+  "publisher": "novajs",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters",
+    "Debuggers"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:novajs",
+    "onDebugResolve:novajs"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "novajs",
+        "aliases": [
+          "NovaJS",
+          "novajs"
+        ],
+        "extensions": [
+          ".njs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "novajs",
+        "scopeName": "source.novajs",
+        "path": "./syntaxes/novajs.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "NovaJS",
+      "properties": {
+        "novajs.serverPath": {
+          "type": "string",
+          "default": "nova",
+          "description": "Path to the `nova` executable used for `nova lsp`."
+        }
+      }
+    },
+    "breakpoints": [
+      {
+        "language": "novajs"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "novajs",
+        "label": "NovaJS (gdb)",
+        "languages": [
+          "novajs"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The .njs file to debug",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "cwd": {
+                "type": "string",
+                "default": "${workspaceFolder}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          "attach": {
+            "required": [
+              "processId",
+              "program"
+            ],
+            "properties": {
+              "processId": {
+                "type": "number",
+                "description": "PID of a running program built with `nova build --debug`"
+              },
+              "program": {
+                "type": "string",
+                "description": "The .njs file the program was built from"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "novajs",
+            "request": "launch",
+            "name": "Debug NovaJS",
+            "program": "${workspaceFolder}/main.njs",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "NovaJS: Launch",
+            "body": {
+              "type": "novajs",
+              "request": "launch",
+              "name": "Debug NovaJS",
+              "program": "^\"\\${workspaceFolder}/main.njs\"",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

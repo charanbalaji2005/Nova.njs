@@ -1,0 +1,79 @@
+hello         nova           1.5 ms  (p95 1.7, rss 16 MiB)  build 210 ms  -> hello
+hello         nova-wrap       1.3 ms  (p95 1.4, rss 16 MiB)  build 207 ms  -> hello
+hello         c              1.0 ms  (p95 1.0, rss 16 MiB)  build 61 ms  -> hello
+hello         rust           1.2 ms  (p95 1.3, rss 16 MiB)  build 94 ms  -> hello
+hello         go             1.4 ms  (p95 1.5, rss 16 MiB)  build 110 ms  -> hello
+hello         node          22.7 ms  (p95 28.6, rss 36 MiB)  -> hello
+hello         bun            3.7 ms  (p95 5.3, rss 16 MiB)  -> hello
+hello         python        13.9 ms  (p95 14.6, rss 16 MiB)  -> hello
+fib           nova          10.4 ms  (p95 10.7, rss 16 MiB)  build 203 ms  -> 2178309
+fib           nova-wrap       6.7 ms  (p95 6.8, rss 16 MiB)  build 209 ms  -> 2178309
+fib           c              5.3 ms  (p95 6.9, rss 16 MiB)  build 69 ms  -> 2178309
+fib           rust           7.5 ms  (p95 9.4, rss 16 MiB)  build 108 ms  -> 2178309
+fib           go            11.0 ms  (p95 12.5, rss 16 MiB)  build 44 ms  -> 2178309
+fib           node          43.1 ms  (p95 49.8, rss 39 MiB)  -> 2178309
+fib           bun           19.6 ms  (p95 21.9, rss 19 MiB)  -> 2178309
+fib           python       202.5 ms  (p95 203.3, rss 16 MiB)  -> 2178309
+sum_loop      nova          67.5 ms  (p95 69.2, rss 16 MiB)  build 274 ms  -> 100050000
+sum_loop      nova-wrap      34.1 ms  (p95 36.3, rss 16 MiB)  build 202 ms  -> 100050000
+sum_loop      c             66.5 ms  (p95 76.6, rss 16 MiB)  build 63 ms  -> 100050000
+sum_loop      rust          55.4 ms  (p95 56.9, rss 16 MiB)  build 242 ms  -> 100050000
+sum_loop      go            70.3 ms  (p95 76.1, rss 16 MiB)  build 90 ms  -> 100050000
+sum_loop      node         133.2 ms  (p95 136.5, rss 39 MiB)  -> 100050000
+sum_loop      bun           97.9 ms  (p95 100.6, rss 20 MiB)  -> 100050000
+sum_loop      python      4193.3 ms  (p95 4314.6, rss 16 MiB)  -> 100050000
+sieve         nova         160.3 ms  (p95 167.8, rss 55 MiB)  build 211 ms  -> 1270607
+sieve         nova-wrap     159.6 ms  (p95 173.7, rss 55 MiB)  build 206 ms  -> 1270607
+sieve         c            138.1 ms  (p95 147.1, rss 21 MiB)  build 47 ms  -> 1270607
+sieve         rust         137.6 ms  (p95 138.2, rss 21 MiB)  build 139 ms  -> 1270607
+sieve         go           129.6 ms  (p95 134.0, rss 21 MiB)  build 44 ms  -> 1270607
+sieve         node         200.6 ms  (p95 203.7, rss 59 MiB)  -> 1270607
+sieve         bun          153.0 ms  (p95 179.2, rss 41 MiB)  -> 1270607
+sieve         python      2700.8 ms  (p95 2705.7, rss 30 MiB)  -> 1270607
+sort          nova          59.4 ms  (p95 69.2, rss 35 MiB)  build 195 ms  -> 3220397091
+sort          nova-wrap      55.5 ms  (p95 59.1, rss 35 MiB)  build 193 ms  -> 3220397091
+sort          c            266.7 ms  (p95 271.6, rss 32 MiB)  build 41 ms  -> 3220397091
+sort          rust          45.3 ms  (p95 49.0, rss 17 MiB)  build 213 ms  -> 3220397091
+sort          go           302.2 ms  (p95 326.2, rss 17 MiB)  build 42 ms  -> 3220397091
+sort          node         197.9 ms  (p95 215.5, rss 55 MiB)  -> 3220397091
+sort          bun           86.0 ms  (p95 92.8, rss 52 MiB)  -> 3220397091
+sort          python      1151.1 ms  (p95 1197.0, rss 95 MiB)  -> 3220397091
+hashmap       nova          45.3 ms  (p95 49.3, rss 16 MiB)  build 232 ms  -> 100003 1000000
+hashmap       nova-wrap      43.4 ms  (p95 47.8, rss 16 MiB)  build 236 ms  -> 100003 1000000
+hashmap       rust          40.9 ms  (p95 42.6, rss 16 MiB)  build 275 ms  -> 100003 1000000
+hashmap       go            64.0 ms  (p95 68.0, rss 16 MiB)  build 41 ms  -> 100003 1000000
+hashmap       node         125.2 ms  (p95 144.7, rss 49 MiB)  -> 100003 1000000
+hashmap       bun          111.7 ms  (p95 169.1, rss 35 MiB)  -> 100003 1000000
+hashmap       python       239.3 ms  (p95 247.5, rss 24 MiB)  -> 100003 1000000
+strings       nova         103.9 ms  (p95 110.7, rss 48 MiB)  build 345 ms  -> 3488889 true 300000
+strings       nova-wrap      92.6 ms  (p95 108.6, rss 48 MiB)  build 230 ms  -> 3488889 true 300000
+strings       rust          36.2 ms  (p95 41.6, rss 26 MiB)  build 470 ms  -> 3488889 true 300000
+strings       go            70.1 ms  (p95 84.4, rss 33 MiB)  build 130 ms  -> 3488889 true 300000
+strings       node         109.9 ms  (p95 119.5, rss 88 MiB)  -> 3488889 true 300000
+strings       bun           89.4 ms  (p95 99.0, rss 74 MiB)  -> 3488889 true 300000
+strings       python        93.5 ms  (p95 95.3, rss 59 MiB)  -> 3488889 true 300000
+matmul_naive  nova          16.3 ms  (p95 17.9, rss 16 MiB)  build 241 ms  -> 37746332
+matmul_naive  nova-wrap      16.6 ms  (p95 19.9, rss 16 MiB)  build 245 ms  -> 37746332
+matmul_naive  c              4.7 ms  (p95 4.7, rss 16 MiB)  build 105 ms  -> 37746332
+matmul_naive  rust           5.4 ms  (p95 6.8, rss 16 MiB)  build 167 ms  -> 37746332
+matmul_naive  go            12.8 ms  (p95 17.7, rss 16 MiB)  build 56 ms  -> 37746332
+matmul_naive  node          60.8 ms  (p95 67.3, rss 44 MiB)  -> 37746332
+matmul_naive  bun           37.4 ms  (p95 40.9, rss 27 MiB)  -> 37746332
+matmul_naive  python      1476.9 ms  (p95 1576.7, rss 19 MiB)  -> 37746332
+json          nova         149.3 ms  (p95 152.2, rss 57 MiB)  build 207 ms  -> 6057781
+json          nova-wrap     150.2 ms  (p95 160.3, rss 58 MiB)  build 211 ms  -> 6057781
+json          go            86.4 ms  (p95 113.7, rss 40 MiB)  build 60 ms  -> 6057781
+json          node          92.1 ms  (p95 100.7, rss 92 MiB)  -> 6057781
+json          bun           57.3 ms  (p95 78.3, rss 50 MiB)  -> 6057781
+json          python       248.9 ms  (p95 262.3, rss 56 MiB)  -> 6057781
+channels      nova         430.8 ms  (p95 485.9, rss 16 MiB)  build 227 ms  -> 499999500000
+channels      nova-wrap     378.0 ms  (p95 454.2, rss 16 MiB)  build 226 ms  -> 499999500000
+channels      rust          32.7 ms  (p95 41.7, rss 16 MiB)  build 577 ms  -> 499999500000
+channels      go            57.1 ms  (p95 61.1, rss 16 MiB)  build 46 ms  -> 499999500000
+channels      python      1017.1 ms  (p95 1048.0, rss 16 MiB)  -> 499999500000
+tensor_matmul nova         160.7 ms  (p95 179.3, rss 28 MiB)  build 214 ms  -> [1024, 1024] true
+tensor_matmul nova-wrap     175.0 ms  (p95 252.4, rss 28 MiB)  build 219 ms  -> [1024, 1024] true
+tensor_matmul c            502.7 ms  (p95 526.3, rss 25 MiB)  build 84 ms  -> [1024, 1024] true
+tensor_matmul python       154.2 ms  (p95 169.5, rss 60 MiB)  -> [1024, 1024] true
+
+wrote /home/claude/NovaJS/benchmarks/results/results.json, .csv and markdown

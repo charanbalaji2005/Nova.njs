@@ -1,0 +1,4 @@
+ok: Config{port: 8080, host: "localhost"}
+error: port 99999 out of range
+error: expected host:port
+hello, stranger

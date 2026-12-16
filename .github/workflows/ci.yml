@@ -1,0 +1,55 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Install clang
+        run: sudo apt-get update && sudo apt-get install -y clang lld libclang-rt-18-dev gdb curl git
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Build
+        run: cargo build --release
+      - name: Clippy
+        run: cargo clippy --release --all-targets -- -D warnings
+      - name: Unit, ABI, kernel and fuzz tests
+        run: cargo test --release
+      - name: Language tests (-O2, -O0, -O3, wrap)
+        run: |
+          ./target/release/nova test tests
+          ./target/release/nova test tests -O0
+          ./target/release/nova test tests -O3
+          ./target/release/nova test tests --overflow=wrap --filter=conformance
+      - name: Examples
+        run: ./target/release/nova test examples
+      - name: HTTP end-to-end
+        run: ./scripts/http_test.sh
+      - name: Build without the CUDA feature
+        run: cargo build --release -p nova-runtime --no-default-features --target-dir target/nocuda
+      - name: GC stress (conformance + runtime)
+        run: |
+          NOVA_GC=stress ./target/release/nova test tests/conformance
+          NOVA_GC=stress ./target/release/nova test tests/runtime
+      - name: GC server bound
+        run: ./scripts/gc_server_test.sh
+      - name: Debugger (DAP over gdb)
+        run: python3 tests/debugger/dap_test.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: WebAssembly (Node.js)
+        run: ./scripts/wasm_conformance.sh tests/conformance/*.njs tests/runtime/*.njs examples/*.njs
+      - name: WebAssembly (headless Chrome; reports SKIPPED without Chrome)
+        run: ./scripts/wasm_browser_test.sh
+      - name: NovaPM end-to-end
+        run: ./scripts/pm_test.sh
+      - name: Accelerator adapter contract (reference CPU adapter, not GPUX)
+        run: ./scripts/accel_adapter_test.sh
+      - name: CUDA (kernel logic on CPU emulation; GPU part reports SKIPPED on hosted runners)
+        run: ./scripts/cuda_test.sh
+      - name: Doctor
+        run: ./target/release/nova doctor

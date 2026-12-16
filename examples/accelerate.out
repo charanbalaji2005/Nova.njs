@@ -1,0 +1,4 @@
+shape: [256, 256]
+backends agree: true
+sqrt(99999) = 316.226
+mean activation > 0: true

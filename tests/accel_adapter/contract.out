@@ -1,0 +1,11 @@
+available: true count: 1
+device: gpux:0 (reference CPU adapter (host memory, not a GPU))
+matmul: true cpu
+elementwise: true
+relu: true abs: true
+sum: true max: true min: true mean: true
+transpose: true
+tanh (cpu fallback): true
+resident chain: true gpux:0
+mutation invalidates device copy: true
+back on: cpu

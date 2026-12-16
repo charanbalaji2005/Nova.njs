@@ -1,0 +1,11 @@
+benchmark,v0.1_ms,v0.2_ms,ratio
+tensor_matmul,138.7,148.0,1.07
+strings,62.7,92.5,1.48
+json,89.5,167.2,1.87
+sieve,201.6,200.2,0.99
+hashmap,33.8,30.7,0.91
+sort,53.2,52.9,1.00
+fib,8.9,9.9,1.12
+sum_loop,76.0,75.9,1.00
+channels,50.8,55.1,1.08
+matmul_naive,14.5,14.5,1.00

@@ -1,0 +1,10 @@
+[package]
+name = "nova-llvm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+nova-sema = { path = "../nova-sema" }
+nova-syntax = { path = "../nova-syntax" }
+

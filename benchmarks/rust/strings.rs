@@ -1,0 +1,1 @@
+fn main(){ let mut p:Vec<String>=Vec::new(); for i in 0..300000 { p.push(format!("item-{}", i)); } let s=p.join(","); let u=s.to_uppercase(); println!("{} {} {}", s.len(), u.contains("ITEM-299999"), s.split(',').count()); }

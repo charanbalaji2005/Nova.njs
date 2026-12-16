@@ -1,0 +1,83 @@
+{
+  "model": {
+    "planner": {
+      "geomean_vs_oracle": 1.1877324986125897,
+      "within_10pct": 0.4827586206896552,
+      "worst": 4.432741116751269
+    },
+    "cpu-only": {
+      "geomean_vs_oracle": 2.232092586827296,
+      "within_10pct": 0.1724137931034483,
+      "worst": 11.737720919721196
+    },
+    "simd-only": {
+      "geomean_vs_oracle": 1.1681302194738543,
+      "within_10pct": 0.6551724137931034,
+      "worst": 1.9160647465534755
+    },
+    "parallel-only": {
+      "geomean_vs_oracle": 1.2282577569897293,
+      "within_10pct": 0.5862068965517241,
+      "worst": 6.957716701902749
+    },
+    "static": {
+      "geomean_vs_oracle": 1.3886786838468894,
+      "within_10pct": 0.4482758620689655,
+      "worst": 4.416064257028112
+    }
+  },
+  "history-cold": {
+    "planner": {
+      "geomean_vs_oracle": 1.1734589634398271,
+      "within_10pct": 0.6206896551724138,
+      "worst": 6.3623011015911874
+    },
+    "cpu-only": {
+      "geomean_vs_oracle": 2.290632356764972,
+      "within_10pct": 0.20689655172413793,
+      "worst": 9.042178297736177
+    },
+    "simd-only": {
+      "geomean_vs_oracle": 1.2049445450735232,
+      "within_10pct": 0.5862068965517241,
+      "worst": 2.480282823428324
+    },
+    "parallel-only": {
+      "geomean_vs_oracle": 1.2395995789137002,
+      "within_10pct": 0.6551724137931034,
+      "worst": 4.551796236456948
+    },
+    "static": {
+      "geomean_vs_oracle": 1.418409524631454,
+      "within_10pct": 0.5517241379310345,
+      "worst": 5.025892857142857
+    }
+  },
+  "history-warm": {
+    "planner": {
+      "geomean_vs_oracle": 1.1804014499947424,
+      "within_10pct": 0.5862068965517241,
+      "worst": 2.684313725490196
+    },
+    "cpu-only": {
+      "geomean_vs_oracle": 2.2367297292623447,
+      "within_10pct": 0.1724137931034483,
+      "worst": 9.713678655932798
+    },
+    "simd-only": {
+      "geomean_vs_oracle": 1.2584988413312241,
+      "within_10pct": 0.4827586206896552,
+      "worst": 1.9255744200164462
+    },
+    "parallel-only": {
+      "geomean_vs_oracle": 1.2146095181773247,
+      "within_10pct": 0.6551724137931034,
+      "worst": 4.621814671814672
+    },
+    "static": {
+      "geomean_vs_oracle": 1.3800129036871616,
+      "within_10pct": 0.5517241379310345,
+      "worst": 4.320532915360501
+    }
+  }
+}
