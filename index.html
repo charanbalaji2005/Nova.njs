@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nova.njs SDK — NovaJS compiler and downloads</title>
+  <meta name="description" content="Write statically typed programs with JavaScript-style syntax. Download the NovaJS compiler for Windows, macOS and Linux, or try a WebAssembly example in your browser.">
+  <link rel="icon" href="nova.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M16 0 Q17 14 32 16 Q18 17 16 32 Q14 18 0 16 Q14 14 16 0 M16 11 L12 16 16 21 20 16 Z"/></svg>Nova.njs</a>
+  <button id="toggle" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="#downloads">Downloads</a><a href="#start">Quick start</a><a href="#demo">Live demo</a>
+    <a href="https://github.com/charanbalaji2005/Nova.njs/tree/main/docs">Docs ↗</a><a href="https://github.com/charanbalaji2005/Nova.njs">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Nova.njs SDK</h1>
+    <img class="star" src="nova.png" alt="" fetchpriority="high" width="1280" height="1280">
+    <div class="cta">
+      <p>NovaJS compiler v0.2.0<br>Windows, macOS &amp; Linux</p>
+      <a class="pill" href="#downloads"><span>↓</span>Download SDK</a>
+    </div>
+    <p class="intro">Write statically typed code with familiar JavaScript syntax. Compile it to a native Linux executable or run it as WebAssembly in Node.js and the browser.</p>
+  </section>
+  <section id="downloads">
+    <div class="label"><h2>Download the SDK</h2><a href="https://github.com/charanbalaji2005/Nova.njs/releases/tag/v0.2.0">Release notes ↗</a></div>
+    <div class="grid">
+      <article>
+        <h3>Windows</h3><small>x64 · MSI</small>
+        <p>Install Node.js 20+ and LLVM with clang and wasm-ld. Run the installer, then open a new terminal.</p>
+        <a class="pill" href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/NovaJS-0.2.0-win-x64.msi"><span>↓</span>Windows MSI</a>
+      </article>
+      <div class="tile"><img src="nova.png" alt="" width="1280" height="1280" loading="lazy"></div>
+      <article>
+        <h3>macOS</h3><small>Apple silicon + Intel · PKG</small>
+        <p>Install LLVM, LLD and Node.js with Homebrew before opening the universal package.</p>
+        <a class="pill" href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/NovaJS-0.2.0-macos-universal.pkg"><span>↓</span>macOS PKG</a>
+      </article>
+      <article>
+        <h3>Linux</h3><small>x64 · DEB / TAR.GZ</small>
+        <p>Native compiler and runtime for glibc 2.35+, clang 15+ and C development headers. Also available as a <a href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/NovaJS-0.2.0-linux-x64.tar.gz">portable archive</a>.</p>
+        <a class="pill" href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/nova-sdk_0.2.0_amd64.deb"><span>↓</span>Linux DEB</a>
+      </article>
+    </div>
+    <div class="note">Unsigned installers. The macOS package is unnotarized. <a href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/SHA256SUMS.txt">Verify SHA-256 checksums ↗</a></div>
+  </section>
+  <section id="start" class="split">
+    <div>
+      <h2>Quick start</h2>
+      <h3>Run your first<br>NovaJS app.</h3>
+      <p>Once the SDK is installed, create a project and run its entry file. Windows and macOS use WebAssembly by default. Linux builds a native executable.</p>
+    </div>
+    <div>
+      <div class="terminal">
+        <div class="label">Terminal<button id="copy" aria-live="polite">Copy commands</button></div>
+        <pre><code id="commands">nova --version
+nova new demo
+nova run demo/src/main.njs</code></pre>
+        <samp>Hello from NovaJS!</samp>
+      </div>
+      <details><summary>Platform setup</summary>
+        <p>Windows requires <a href="https://nodejs.org/">Node.js</a> and <a href="https://github.com/llvm/llvm-project/releases">LLVM</a>. Use the default LLVM installation path or add its bin directory to PATH.</p>
+        <p>macOS with Homebrew</p><code>brew install llvm lld node</code>
+        <p>Ubuntu 22.04 from the download directory</p><code>sudo apt install ./nova-sdk_0.2.0_amd64.deb<br>export NOVA_CLANG=clang-15</code>
+      </details>
+      <details><summary>Node.js SDK for Windows x64</summary>
+        <p>For JavaScript and TypeScript projects, <a href="https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/novajs-sdk-0.2.0.tgz">download the npm archive</a> into your project folder, then run</p>
+        <code>npm install ./novajs-sdk-0.2.0.tgz</code>
+        <p><a href="https://github.com/charanbalaji2005/Nova.njs/tree/main/npm-sdk">Read the SDK guide ↗</a></p>
+      </details>
+    </div>
+  </section>
+  <section class="split" id="demo">
+    <div><h2>Live demo</h2><h3>From .njs to<br>WebAssembly.</h3><p>Change the input to call a NovaJS function compiled to WebAssembly. The calculation runs here in your browser.</p>
+    <a href="demo/square.wasm" download>Download the compiled module ↓</a></div>
+    <div class="terminal">
+      <div class="label"><a href="square.njs" download>square.njs ↓</a><span id="status">Loading module…</span></div>
+      <pre><code><b>export func</b> square(n: i32): i32 {
+    <b>return</b> n * n
+}</code></pre>
+      <label for="input">Input</label> <input id="input" type="range" min="-100" max="100" value="12" disabled>
+      <output for="input" id="answer"></output>
+    </div>
+  </section>
+</main>
+<footer><a href="#top">Nova.njs ↑</a><a href="https://github.com/charanbalaji2005/Nova.njs/blob/main/LICENSE">MIT license</a><a href="https://github.com/charanbalaji2005/Nova.njs/issues">Report an issue ↗</a></footer>
+</body>
+</html>
