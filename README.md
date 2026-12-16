@@ -103,7 +103,7 @@ nova new demo
 nova run demo/src/main.njs
 ```
 
-For Windows x64, you can also [install from the npm archive](npm-sdk/README.md).
+On Windows x64, macOS Intel or Apple silicon, and Linux x64, install the [npm SDK](npm-sdk/README.md) with `npm install -g @novanjs/sdk` using Node.js 20+ and the platform prerequisites above.
 
 ### Build the Windows CLI from source
 

@@ -78,3 +78,10 @@ article{min-height:250px}
 }
 @media(max-width:380px){.cta{align-items:start;flex-direction:column;gap:16px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.star:hover,.pill:hover{transform:none}}
+
+.install{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-bottom:7vw}
+.install h3{font-size:clamp(38px,4.2vw,88px);line-height:1.04;letter-spacing:-.055em;margin:25px 0}
+.install p{max-width:33em;margin-top:20px;overflow-wrap:anywhere}
+.install pre{margin:30px 0 0;color:#a9d9ff}
+.install>div{min-width:0}
+@media(max-width:760px){.install{grid-template-columns:100%;margin-bottom:60px}}

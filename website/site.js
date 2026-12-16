@@ -12,16 +12,22 @@ document.addEventListener('keydown', event => {
     toggle.focus();
   }
 });
-select('copy').onclick = async () => {
+function bindCopy(id, source) {
+  const button = select(id);
+  const label = button.textContent;
+  button.onclick = async () => {
   try {
-    await navigator.clipboard.writeText(select('commands').textContent);
-    select('copy').textContent = 'Copied ✓';
+    await navigator.clipboard.writeText(select(source).textContent);
+    button.textContent = 'Copied ✓';
   } catch {
-    window.getSelection().selectAllChildren(select('commands'));
-    select('copy').textContent = 'Selected — copy manually';
+    window.getSelection().selectAllChildren(select(source));
+    button.textContent = 'Selected — copy manually';
   }
-  setTimeout(() => select('copy').textContent = 'Copy commands', 2500);
-};
+  setTimeout(() => button.textContent = label, 2500);
+  };
+}
+bindCopy('copy', 'commands');
+bindCopy('copy-install', 'install-command');
 import('./demo/square.js').then(({ square }) => {
   const input = select('input');
   input.disabled = false;
