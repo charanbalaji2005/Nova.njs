@@ -1,21 +1,44 @@
 {
   "name": "@novanjs/sdk",
-  "version": "0.2.0",
-  "description": "NovaJS compiler and Node.js SDK for Windows x64, targeting WebAssembly",
+  "version": "0.2.1",
+  "description": "NovaJS compiler and Node.js SDK for Windows x64, macOS Apple silicon and Intel, and Linux x64",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/charanbalaji2005/Nova.njs.git",
     "directory": "npm-sdk"
   },
-  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
-  "os": ["win32"],
-  "cpu": ["x64"],
-  "engines": { "node": ">=20" },
-  "bin": { "nova": "cli.cjs" },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "os": [
+    "win32",
+    "linux",
+    "darwin"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "nova": "cli.cjs"
+  },
   "main": "index.cjs",
   "types": "index.d.ts",
-  "files": ["cli.cjs", "index.cjs", "index.d.ts", "bin/nova.exe", "LICENSE"],
+  "files": [
+    "cli.cjs",
+    "index.cjs",
+    "index.d.ts",
+    "bin/win32/nova.exe",
+    "bin/darwin/nova",
+    "bin/linux/nova",
+    "bin/linux/libnova_runtime.a",
+    "LICENSE"
+  ],
   "scripts": {
     "prepack": "node prepare.cjs",
     "test": "node test.cjs"

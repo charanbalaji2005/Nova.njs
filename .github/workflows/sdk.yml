@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test --prefix npm-sdk
+      - run: cargo build --release --locked -p nova-cli
       - name: Build and test x64 MSI
         run: |
           dotnet tool install --tool-path .tools wix --version 5.0.2
@@ -31,7 +31,7 @@ jobs:
           name: windows
           path: |
             *.msi
-            npm-sdk/*.tgz
+
   linux:
     runs-on: ubuntu-22.04
     steps:

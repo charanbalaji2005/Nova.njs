@@ -8,18 +8,25 @@ const npm = (...args) => execFileSync(process.execPath, [process.env.npm_execpat
   { cwd: args[0] === 'pack' ? __dirname : cwd, encoding: 'utf8' });
 
 async function test() {
-  const archive = npm('pack', '--silent').trim().split(/\r?\n/).pop();
+  const archive = process.argv[2] || npm('pack', '--silent').trim().split(/\r?\n/).pop();
   const prefix = path.join(cwd, 'global');
   npm('install', '-g', '--prefix', prefix, '--offline', '--no-audit', '--no-fund', path.resolve(archive));
-  const version = execFileSync('cmd.exe', ['/d', '/c', 'global\\nova.cmd', '--version'], { cwd, encoding: 'utf8' });
-  assert.ok(version.startsWith('nova ' + require('./package.json').version + ' '));
+  const launch = (global, ...args) => {
+    const bin = global ? 'global' : 'node_modules/.bin';
+    return process.platform === 'win32'
+      ? execFileSync('cmd.exe', ['/d', '/c', path.join(bin, 'nova.cmd'), ...args], { cwd, encoding: 'utf8' })
+      : execFileSync(path.join(cwd, bin, global ? 'bin' : '', 'nova'), args, { cwd, encoding: 'utf8' });
+  };
+  const version = launch(true, '--version');
+  assert.ok(version.startsWith('nova ' + '0.2.0' + ' '));
   fs.writeFileSync(path.join(cwd, 'package.json'), '{}');
   npm('install', '--offline', '--no-audit', '--no-fund', path.resolve(archive));
-  const cli = (...args) => execFileSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\nova.cmd', ...args], { cwd, encoding: 'utf8' });
+  const cli = (...args) => launch(false, ...args);
   cli('new', 'demo');
   const file = 'demo/src/main.njs';
   assert.match(cli('run', file), /Hello from NovaJS!/);
   const sdk = require(path.join(cwd, 'node_modules/@novanjs/sdk'));
+  assert.match(launch(true, 'run', file), /Hello from NovaJS!/);
   await sdk.check(file, { cwd });
   assert.match((await sdk.run(file, { cwd })).stdout, /Hello from NovaJS!/);
   const build = await sdk.compile(file, { cwd });

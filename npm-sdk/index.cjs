@@ -4,7 +4,10 @@ const os = require('node:os');
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const execute = promisify(execFile);
-const compilerPath = path.join(__dirname, 'bin', 'nova.exe');
+if (process.arch !== 'x64' && !(process.platform === 'darwin' && process.arch === 'arm64')) {
+  throw Error('NovaJS requires Windows x64, Linux x64 or macOS x64/arm64');
+}
+const compilerPath = path.join(__dirname, 'bin', process.platform, process.platform === 'win32' ? 'nova.exe' : 'nova');
 exports.compilerPath = compilerPath;
 
 function invoke(args, cwd, env = process.env) {
