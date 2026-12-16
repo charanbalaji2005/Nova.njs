@@ -19,7 +19,7 @@ async function test() {
   cli('new', 'demo');
   const file = 'demo/src/main.njs';
   assert.match(cli('run', file), /Hello from NovaJS!/);
-  const sdk = require(path.join(cwd, 'node_modules/@novajs/sdk'));
+  const sdk = require(path.join(cwd, 'node_modules/@novanjs/sdk'));
   await sdk.check(file, { cwd });
   assert.match((await sdk.run(file, { cwd })).stdout, /Hello from NovaJS!/);
   const build = await sdk.compile(file, { cwd });

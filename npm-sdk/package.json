@@ -1,5 +1,5 @@
 {
-  "name": "@novajs/sdk",
+  "name": "@novanjs/sdk",
   "version": "0.2.0",
   "description": "NovaJS compiler and Node.js SDK for Windows x64, targeting WebAssembly",
   "license": "MIT",
