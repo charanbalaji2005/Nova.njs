@@ -24,11 +24,24 @@ $NOVA serve --wasm "$out" --port=$port & srv=$!
 trap 'kill "$srv" 2>/dev/null || true; rm -rf "$profile" "$out"' EXIT
 url="http://127.0.0.1:$port/test.html"
 curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "$url" -o /dev/null || exit 1
-dom=$(timeout 60 "$CHROME" --headless --no-sandbox --disable-gpu --no-first-run \
-  --user-data-dir="$profile" --virtual-time-budget=10000 --dump-dom "$url") || exit 1
-want='RESULT [5,75025,"Hello, Zoë 🌍! (from NovaJS/wasm)",3]'
-if echo "$dom" | grep -qF "$want" && echo "$dom" | grep -q "fib(20) = 6765"; then
-  echo "PASS: browser wasm test ($("$CHROME" --version 2>/dev/null))"
-else
-  echo "FAIL: browser wasm test"; printf '%.3000s\n' "$dom"; exit 1
-fi
+# A snapshot at load time can precede the async Wasm compilation.
+# Drive the runner's Chrome and wait for the exported calls to finish.
+npm install --prefix "$profile" --ignore-scripts --no-audit --no-fund playwright-core@1.55.1 || exit 1
+NODE_PATH="$profile/node_modules" node - "$CHROME" "$url" <<'JS'
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.argv[2] });
+  try {
+    const page = await browser.newPage();
+    page.on('pageerror', err => console.error(err));
+    await page.goto(process.argv[3]);
+    await page.waitForFunction(() => document.querySelector('#result').textContent.length > 0);
+    assert.equal(await page.textContent('#result'), 'RESULT [5,75025,"Hello, Zoë 🌍! (from NovaJS/wasm)",3]');
+    assert.ok((await page.textContent('#out')).includes('fib(20) = 6765'));
+    console.log('PASS: browser wasm test', browser.version());
+  } finally {
+    await browser.close();
+  }
+})().catch(err => { console.error(err); process.exitCode = 1; });
+JS
