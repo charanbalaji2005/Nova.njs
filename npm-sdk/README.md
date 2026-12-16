@@ -4,19 +4,20 @@ NovaJS 0.2.0 for Windows x64. Requires Node.js 20+ and LLVM with clang and
 wasm-ld on PATH or in C:\Program Files\LLVM\bin. The archive includes the
 compiler. No Rust installation or npm dependencies are needed to use it.
 
-Install from the local tarball in PowerShell, adjusting its path as needed.
+## Install the CLI
 
 ```powershell
-npm install .\novajs-sdk-0.2.0.tgz
-npx nova new demo
-npx nova run demo/src/main.njs
-npx nova compile demo/src/main.njs -o dist/nova
+npm install -g @novajs/sdk
+nova new demo
+nova run demo/src/main.njs
+nova compile demo/src/main.njs -o dist/nova
 node dist/nova/main.js
 ```
 
 ## Node.js
 
-Save as demo.mjs and run with Node after creating the demo above.
+Run `npm install @novajs/sdk` in your Node project to use the SDK.
+Save the following as demo.mjs and run it with Node after creating the demo above.
 
 ```js
 import { check, run, compile } from '@novajs/sdk';
@@ -40,4 +41,4 @@ Only run trusted code. Native Unix runtime features are unavailable on Windows.
 ## Maintainers
 
 From npm-sdk in the source tree, run npm test to pack and verify the archive
-in a temporary project. npm pack rebuilds the Windows debug CLI using Cargo.
+in a temporary project. npm pack rebuilds the Windows release CLI using Cargo.

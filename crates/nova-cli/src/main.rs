@@ -23,6 +23,16 @@ mod wasm;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    // Apple's system clang lacks the wasm backend. Prefer Homebrew LLVM.
+    #[cfg(target_os = "macos")]
+    {
+        let path = std::env::var_os("PATH").unwrap_or_default();
+        let tools = ["/opt/homebrew/opt/llvm/bin", "/opt/homebrew/opt/lld/bin", "/usr/local/opt/llvm/bin", "/usr/local/opt/lld/bin"];
+        let dirs = tools.into_iter().map(std::path::PathBuf::from).filter(|p| p.is_dir());
+        if let Ok(paths) = std::env::join_paths(dirs.chain(std::env::split_paths(&path))) {
+            std::env::set_var("PATH", paths);
+        }
+    }
     // The Windows LLVM installer can leave its tools off PATH.
     #[cfg(windows)]
     if let Some(root) = std::env::var_os("ProgramFiles") {

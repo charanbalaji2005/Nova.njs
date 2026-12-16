@@ -19,7 +19,7 @@ Core commands:
       -O0..-O3, -Os, -Oz        optimisation level (default -O2)
       --target=wasm             build to WebAssembly and run it under Node.js
   build [file] [-o out]       compile a program (alias: compile)
-                              Windows defaults to wasm (-o <dir>), other hosts to native
+                              Windows and macOS default to wasm (-o <dir>), Linux to native
       --release                 -O3; --native-cpu tunes for this CPU
       --target=native|wasm32|web  wasm32: .wasm + JS/TS bindings; web: adds index.html
       --overflow=wrap           wrapping instead of checked integer arithmetic
@@ -216,7 +216,7 @@ struct Parsed {
 
 fn parse_args(args: &[String], for_run: bool) -> Result<Parsed, i32> {
     let mut p = Parsed { file: None, opts: BuildOpts::default(), out: None, flags: vec![], prog_args: vec![] };
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     {
         p.opts.target = "wasm32".into();
     }

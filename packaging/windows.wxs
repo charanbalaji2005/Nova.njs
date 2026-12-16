@@ -1,0 +1,18 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="NovaJS SDK" Manufacturer="NovaJS" Version="0.2.0"
+           Scope="perMachine" UpgradeCode="C94E1BB9-1C45-4E04-BDC1-C3BAFD20BC64">
+    <MajorUpgrade DowngradeErrorMessage="A newer NovaJS SDK is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="NovaJS">
+        <Component Id="Compiler" Guid="677604E5-211D-4E21-8F31-93E0588C16CE">
+          <File Source="target/release/nova.exe" KeyPath="yes" />
+          <File Source="LICENSE" />
+          <File Source="examples/hello.njs" />
+          <Environment Id="NovaPath" Name="PATH" Value="[INSTALLFOLDER]" Action="set" Part="last" System="yes" Permanent="no" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="SDK" Title="NovaJS SDK"><ComponentRef Id="Compiler" /></Feature>
+  </Package>
+</Wix>

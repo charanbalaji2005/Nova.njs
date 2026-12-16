@@ -1,0 +1,82 @@
+name: SDK installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['packaging/**', '.github/workflows/sdk.yml']
+permissions:
+  contents: read
+env:
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test --prefix npm-sdk
+      - name: Build and test x64 MSI
+        run: |
+          dotnet tool install --tool-path .tools wix --version 5.0.2
+          .\.tools\wix.exe build packaging/windows.wxs -arch x64 -o NovaJS-0.2.0-win-x64.msi
+          if ($LASTEXITCODE) { exit 1 }
+          $p = Start-Process msiexec.exe -ArgumentList '/i NovaJS-0.2.0-win-x64.msi /qn /norestart' -Wait -PassThru
+          if ($p.ExitCode) { throw $p.ExitCode }
+          & "$env:ProgramFiles\NovaJS\nova.exe" run examples/hello.njs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            *.msi
+            npm-sdk/*.tgz
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y clang-15
+      - run: cargo build --release --locked
+      - name: Build and test Debian and portable SDK
+        run: |
+          mkdir -p root/usr/{bin,lib/nova,share/doc/nova-sdk}
+          cp target/release/nova root/usr/bin/
+          cp target/release/libnova_runtime.a root/usr/lib/nova/
+          cp LICENSE examples/hello.njs root/usr/share/doc/nova-sdk/
+          tar -czf NovaJS-0.2.0-linux-x64.tar.gz -C root/usr .
+          mkdir root/DEBIAN
+          cp packaging/control root/DEBIAN/
+          dpkg-deb --root-owner-group --build root nova-sdk_0.2.0_amd64.deb
+          sudo dpkg -i nova-sdk_0.2.0_amd64.deb
+          NOVA_CLANG=clang-15 /usr/bin/nova run examples/hello.njs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            *.deb
+            *.tar.gz
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+      - name: Build universal macOS package
+        run: |
+          for arch in aarch64 x86_64; do
+            cargo build --locked --release -p nova-cli --target "$arch-apple-darwin"
+          done
+          mkdir -p root/bin root/share/doc/nova-sdk
+          lipo -create target/*-apple-darwin/release/nova -output root/bin/nova
+          codesign --force --sign - root/bin/nova
+          cp LICENSE examples/hello.njs root/share/doc/nova-sdk/
+          pkgbuild --root root --install-location /usr/local --identifier org.novajs.sdk --version 0.2.0 NovaJS-0.2.0-macos-universal.pkg
+          sudo installer -pkg NovaJS-0.2.0-macos-universal.pkg -target /
+          /usr/local/bin/nova check examples/hello.njs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: '*.pkg'

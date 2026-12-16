@@ -237,7 +237,7 @@ pub fn find_runtime() -> Option<PathBuf> {
     }
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
-    let mut cands = vec![dir.join("libnova_runtime.a"), dir.join("../lib/libnova_runtime.a")];
+    let mut cands = vec![dir.join("libnova_runtime.a"), dir.join("../lib/libnova_runtime.a"), dir.join("../lib/nova/libnova_runtime.a")];
     // during development, prefer the release runtime (it is optimised)
     if let Some(target) = dir.parent() {
         cands.insert(0, target.join("release/libnova_runtime.a"));

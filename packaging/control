@@ -1,0 +1,6 @@
+Package: nova-sdk
+Version: 0.2.0
+Architecture: amd64
+Maintainer: NovaJS <charanbalaji2005@users.noreply.github.com>
+Depends: clang-15 | clang-16 | clang-17 | clang-18 | clang-19 | clang (>= 15), libc6 (>= 2.35), libc6-dev
+Description: NovaJS compiler and native runtime
