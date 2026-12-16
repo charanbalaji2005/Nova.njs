@@ -7,7 +7,7 @@ compiler. No Rust installation or npm dependencies are needed to use it.
 ## Install the CLI
 
 ```powershell
-npm install -g @novajs/sdk
+npm install -g https://github.com/charanbalaji2005/Nova.njs/releases/download/v0.2.0/novajs-sdk-0.2.0.tgz
 nova new demo
 nova run demo/src/main.njs
 nova compile demo/src/main.njs -o dist/nova
@@ -16,7 +16,7 @@ node dist/nova/main.js
 
 ## Node.js
 
-Run `npm install @novajs/sdk` in your Node project to use the SDK.
+Run the install command above without `-g` in your Node project to use the SDK.
 Save the following as demo.mjs and run it with Node after creating the demo above.
 
 ```js

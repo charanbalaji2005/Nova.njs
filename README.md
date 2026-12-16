@@ -1,5 +1,7 @@
 # NovaJS
 
+[SDK website and live demo](https://charanbalaji2005.github.io/Nova.njs/) · [Download installers and checksums](https://github.com/charanbalaji2005/Nova.njs/releases/latest)
+
 **Write simply. Run natively. Accelerate intelligently.**
 
 NovaJS is a statically typed, compiled programming language with
@@ -88,7 +90,22 @@ The full feature matrix, with source files, tests and limitations, is in
 
 ## Quick start
 
-### Windows CLI
+The [SDK download page](https://charanbalaji2005.github.io/Nova.njs/#downloads)
+offers a Windows x64 MSI, a universal macOS PKG, and Linux x64 DEB and tar.gz
+packages. Windows and macOS use Node.js and WebAssembly. Linux includes the
+native runtime. Check the release notes for dependencies before installing.
+
+After installing, open a new terminal and run
+
+```sh
+nova --version
+nova new demo
+nova run demo/src/main.njs
+```
+
+For Windows x64, you can also [install from the npm archive](npm-sdk/README.md).
+
+### Build the Windows CLI from source
 
 Install Rust with MSVC build tools, LLVM with clang and wasm-ld, and Node.js.
 From the directory containing Cargo.toml, run these PowerShell commands.
