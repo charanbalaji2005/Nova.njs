@@ -19,13 +19,16 @@ cat > "$out/test.html" <<'HTML'
   document.getElementById("result").textContent = "RESULT " + JSON.stringify(r);
 </script>
 HTML
-$NOVA serve --wasm "$out" --port=$port >/dev/null 2>&1 & srv=$!
-sleep 1
-dom=$(timeout 60 "$CHROME" --headless=new --no-sandbox --disable-gpu --virtual-time-budget=5000 --dump-dom "http://localhost:$port/test.html" 2>/dev/null)
-kill $srv 2>/dev/null
+profile=$(mktemp -d)
+$NOVA serve --wasm "$out" --port=$port & srv=$!
+trap 'kill "$srv" 2>/dev/null || true; rm -rf "$profile" "$out"' EXIT
+url="http://127.0.0.1:$port/test.html"
+curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "$url" -o /dev/null || exit 1
+dom=$(timeout 60 "$CHROME" --headless --no-sandbox --disable-gpu --no-first-run \
+  --user-data-dir="$profile" --virtual-time-budget=10000 --dump-dom "$url") || exit 1
 want='RESULT [5,75025,"Hello, Zoë 🌍! (from NovaJS/wasm)",3]'
 if echo "$dom" | grep -qF "$want" && echo "$dom" | grep -q "fib(20) = 6765"; then
   echo "PASS: browser wasm test ($("$CHROME" --version 2>/dev/null))"
 else
-  echo "FAIL: browser wasm test"; echo "$dom" | grep -A12 '<pre id="out">'; exit 1
+  echo "FAIL: browser wasm test"; printf '%.3000s\n' "$dom"; exit 1
 fi
